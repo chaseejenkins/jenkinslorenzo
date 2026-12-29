@@ -19,6 +19,8 @@
   <meta name="msapplication-TileColor" content="#FFFFFF" />
   <meta name="msapplication-TileImage" content="mstile-144x144.png" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css?family=Prompt:400,500,700,900" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -36,9 +38,10 @@
 
   <div class="jl-hero jl-js-section" id="hero">
     <video
-      class="jl-hero__video js-jl-hero-video" autoplay loop muted
-      data-src="video/hero.mp4"
-    ></video>
+      class="jl-hero__video js-jl-hero-video" autoplay loop muted playsinline
+    >
+      <source media="(min-width: 61.25em)" type="video/mp4" src="video/hero.mp4">
+    </video>
 
     <svg class="jl-hero__logo jl-icon u-hide@desktop">
       <use xlink:href="svg/sprite.svg#logo-jenkinslorenzo" />
@@ -88,7 +91,12 @@
       <div class="o-layout__item u-1/2@tablet">
         <a href="jenkins.html">
           <figure class="jl-partner">
-            <img class="jl-partner__img jl-partner__img--chase" src="img/img-profile-chase@3x.jpg" alt="" />
+            <picture>
+              <source type="image/webp"
+                srcset="img/img-profile-chase-800.webp 800w, img/img-profile-chase-1280.webp 1280w, img/img-profile-chase-2000.webp 2000w"
+                sizes="(min-width: 46.25em) max(60vw, 615px), 120vw">
+              <img class="jl-partner__img jl-partner__img--chase" src="img/img-profile-chase@3x.jpg" alt="" width="2000" height="3000" decoding="async" loading="lazy" />
+            </picture>
             <figcaption class="jl-partner__name">
               Chase E.
               <span class="u-color-accent">
@@ -102,7 +110,12 @@
       <div class="o-layout__item u-1/2@tablet">
         <a href="lorenzo.html">
           <figure class="jl-partner">
-            <img class="jl-partner__img" src="img/img-profile-jd@3x.jpg" alt="" />
+            <picture>
+              <source type="image/webp"
+                srcset="img/img-profile-jd-800.webp 800w, img/img-profile-jd-1280.webp 1280w, img/img-profile-jd-2000.webp 2000w"
+                sizes="(min-width: 46.25em) max(50vw, 512px), 100vw">
+              <img class="jl-partner__img" src="img/img-profile-jd@3x.jpg" alt="" width="2000" height="3000" decoding="async" loading="lazy" />
+            </picture>
             <figcaption class="jl-partner__name">
               Jorge D.
               <span class="u-color-accent">
@@ -372,7 +385,7 @@
           </div><!--/ .o-layout__item -->
           <div class="o-layout__item u-1/2@desktop u-show@desktop">
             <div class="jl-contact-map">
-              <iframe
+              <iframe loading="lazy"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d893.383345535374!2d-80.10415003039658!3d26.40625879855955!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d9ad551d057a9f%3A0x20c21297a12172c2!2sJenkins%20Lorenzo!5e0!3m2!1sen!2sus!4v1694481991391!5m2!1sen!2sus"
                 width="600"
                 height="450"
@@ -423,11 +436,11 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jquery.scrollto@2.1.2/jquery.scrollTo.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jquery.localscroll@2.0.0/jquery.localScroll.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.1/jquery.waypoints.min.js"></script>
-  <script src="https://cdn.rawgit.com/noelboss/featherlight/1.7.13/release/featherlight.min.js"></script>
-  <script src="js/scripts.js"></script>
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/jquery.scrollto@2.1.2/jquery.scrollTo.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/jquery.localscroll@2.0.0/jquery.localScroll.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.1/jquery.waypoints.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/gh/noelboss/featherlight@1.7.13/release/featherlight.min.js"></script>
+  <script defer src="js/scripts.js"></script>
 </body>
 </html>

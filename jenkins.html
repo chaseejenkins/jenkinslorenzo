@@ -18,6 +18,8 @@
   <meta name="msapplication-TileColor" content="#FFFFFF" />
   <meta name="msapplication-TileImage" content="mstile-144x144.png" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css?family=Prompt:400,500,700,900" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -38,7 +40,12 @@
       <div class="o-layout o-layout--flush">
         <div class="o-layout__item u-1/2@tablet">
           <div class="jl-partner u-margin-right-none">
-            <img class="jl-partner__img jl-partner__img--chase" src="img/img-profile-chase@3x.jpg" alt="" />
+            <picture>
+              <source type="image/webp"
+                srcset="img/img-profile-chase-800.webp 800w, img/img-profile-chase-1280.webp 1280w, img/img-profile-chase-2000.webp 2000w"
+                sizes="(min-width: 46.25em) max(60vw, 615px), 120vw">
+              <img class="jl-partner__img jl-partner__img--chase" src="img/img-profile-chase@3x.jpg" alt="" width="2000" height="3000" decoding="async" fetchpriority="high" />
+            </picture>
           </div>
         </div>
         <div class="o-layout__item u-1/2@tablet">

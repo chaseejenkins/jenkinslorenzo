@@ -1,3 +1,15 @@
+// Re-evaluate the video source only when crossing the desktop breakpoint.
+const hero = document.querySelector('.js-jl-hero-video');
+if (hero) {
+  const desktop = window.matchMedia(hero.querySelector('source').media);
+  const refreshHero = () => hero.load();
+  if (desktop.addEventListener) {
+    desktop.addEventListener('change', refreshHero);
+  } else {
+    desktop.addListener(refreshHero);
+  }
+}
+
 $(document).ready(function() {
 
   $.featherlight.defaults = {
@@ -46,24 +58,4 @@ $(document).ready(function() {
     $nav.find('a').removeClass('is-active');
     $nav.find('a[href="#' + id + '"]').addClass('is-active');
   }
-
-  /**
-   * Homepage hero
-   */
-  const desktop = window.matchMedia('(min-width: 61.25em)');
-
-  function appendVideo(mq) {
-    const $video = $('.js-jl-hero-video');
-
-    if (mq.matches) {
-      const videoSrc = $video.data('src');
-      const $source = `<source type="video/mp4" src="${ videoSrc }" />`;
-      $video.append($source);
-    } else {
-      $video.find('source').remove();
-    }
-  }
-
-  appendVideo(desktop);
-  desktop.addListener(appendVideo);
 });
