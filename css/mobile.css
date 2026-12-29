@@ -1,0 +1,61 @@
+/* Keep the existing still and vector logo visible until playback starts. */
+.jl-hero:not(.is-playing) {
+  background: #ececee url("/img/bg-hero.jpg") center / cover no-repeat;
+}
+.jl-hero__video { opacity: 0; }
+.jl-hero.is-playing .jl-hero__video { opacity: 1; }
+.jl-hero.is-playing:not(.has-wordmark) .jl-hero__video { opacity: .72; }
+.jl-hero.is-playing:not(.has-wordmark) { background: #fff; }
+.jl-hero.has-wordmark .jl-hero__logo { display: none; }
+.jl-hero__logo { max-width: 90%; max-height: 90%; }
+
+@media (max-width: 61.24em), (pointer: coarse) {
+  .jl-hero { height: 100svh; min-height: 0; }
+  .jl-partner-contact a, .jl-footer-list a { overflow-wrap: anywhere; }
+  .jl-footer-logo { max-width: 100%; height: auto; }
+  .jl-box a[data-featherlight], .jl-partner-contact a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .jl-input { font-size: 16px; }
+  .featherlight .jl-box { height: auto; }
+  .featherlight .jl-box .jl-heading { font-size: clamp(1rem, 6vw, 2.25rem); }
+}
+@media (min-width: 46.25em) and (max-width: 61.24em), (min-width: 46.25em) and (pointer: coarse) {
+  .jl-hero { height: calc(100svh - 4.5rem); }
+  .jl-box { height: auto; }
+}
+@media (min-width: 46.25em) and (max-width: 72em) {
+  .jl-partner-header { padding: 24px; }
+  .jl-partner-contact .jl-icon { margin: 0 12px 0 0; font-size: 75%; }
+  .jl-partner-contact a { font-size: clamp(1rem, 2vw, 1.5rem); overflow-wrap: anywhere; }
+}
+@media (max-width: 23em) {
+  .jl-partner-contact .jl-icon { margin-right: 8px; }
+  .jl-partner-header { padding-inline: 16px; }
+}
+
+/* Only spanned browsers with a physical divider need a gutter. */
+@media (horizontal-viewport-segments: 2) {
+  .jl-hero, .featherlight {
+    width: env(viewport-segment-width 0 0);
+  }
+  .jl-hero__logo { font-size: 3vw; }
+  .jl-hero { overflow: visible; }
+  .jl-hero__logo { height: 85%; }
+  .jl-hero::after {
+    content: "";
+    position: absolute;
+    left: env(viewport-segment-left 1 0);
+    width: env(viewport-segment-width 1 0);
+    height: 100%;
+    background: url("/img/bg-hero.jpg") center / cover no-repeat;
+  }
+  .jl-about-logo { max-width: 100%; }
+  .jl-page .o-layout { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin: 0; gap: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0) + 24px); }
+  .jl-page .o-layout > .o-layout__item { width: 100% !important; padding-left: 0; }
+  .jl-navbar { justify-content: space-around; column-gap: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0) + 12px); }
+  .jl-navbar > a { flex: 1; font-size: 1.1em; height: 72px; display: grid; place-items: center; }
+  .jl-box { padding-inline: 24px; }
+}

@@ -1,15 +1,3 @@
-// Re-evaluate the video source only when crossing the desktop breakpoint.
-const hero = document.querySelector('.js-jl-hero-video');
-if (hero) {
-  const desktop = window.matchMedia(hero.querySelector('source').media);
-  const refreshHero = () => hero.load();
-  if (desktop.addEventListener) {
-    desktop.addEventListener('change', refreshHero);
-  } else {
-    desktop.addListener(refreshHero);
-  }
-}
-
 $(document).ready(function() {
 
   $.featherlight.defaults = {

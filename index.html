@@ -23,6 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css?family=Prompt:400,500,700,900" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/mobile.css">
 </head>
 <body class="jl-page">
   <nav class="jl-nav">
@@ -37,13 +38,9 @@
   </nav><!--/ .jl-nav -->
 
   <div class="jl-hero jl-js-section" id="hero">
-    <video
-      class="jl-hero__video js-jl-hero-video" autoplay loop muted playsinline
-    >
-      <source media="(min-width: 61.25em)" type="video/mp4" src="video/hero.mp4">
-    </video>
+    <video class="jl-hero__video" muted playsinline loop preload="none" aria-hidden="true"></video>
 
-    <svg class="jl-hero__logo jl-icon u-hide@desktop">
+    <svg class="jl-hero__logo jl-icon">
       <use xlink:href="svg/sprite.svg#logo-jenkinslorenzo" />
     </svg>
   </div><!--/ .jl-hero -->
@@ -436,11 +433,12 @@
   </footer>
 
   <!-- Scripts -->
+  <script defer src="js/hero.js"></script>
   <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/jquery.scrollto@2.1.2/jquery.scrollTo.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/jquery.localscroll@2.0.0/jquery.localScroll.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.1/jquery.waypoints.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/gh/noelboss/featherlight@1.7.13/release/featherlight.min.js"></script>
-  <script defer src="js/scripts.js"></script>
+  <script defer src="js/scripts.js?v=2"></script>
 </body>
 </html>
