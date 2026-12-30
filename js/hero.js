@@ -1,6 +1,10 @@
 // The wide clips include the wordmark. Portrait uses the existing SVG over
 // a logo-free strip of the same footage so narrow screens never crop the name.
 (() => {
+  const year = document.getElementById('jl-year');
+  if (year) year.textContent = new Date().getFullYear();
+  const control = document.querySelector('.jl-motion');
+  let paused = false;
   const hero = document.querySelector('.jl-hero');
   const video = hero.querySelector('video');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -10,11 +14,14 @@
   let timer;
 
   function still() {
+    if (control) control.hidden = true;
     hero.classList.remove('is-playing', 'has-wordmark');
   }
 
   function update() {
     if (motion.matches || connection?.saveData) {
+      paused = false;
+      if (control) control.textContent = 'Pause video';
       still();
       if (source) {
         source = '';
@@ -23,7 +30,7 @@
       }
       return;
     }
-    if (!visible || document.hidden) {
+    if (paused || !visible || document.hidden) {
       video.pause();
       return;
     }
@@ -43,7 +50,13 @@
     }
   }
 
+  control?.addEventListener('click', () => {
+    paused = !paused;
+    control.textContent = paused ? 'Play video' : 'Pause video';
+    update();
+  });
   video.addEventListener('playing', () => {
+    if (control) control.hidden = false;
     hero.classList.toggle('has-wordmark', source !== 'columns');
     hero.classList.add('is-playing');
   });

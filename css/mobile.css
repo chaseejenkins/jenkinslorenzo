@@ -59,3 +59,15 @@
   .jl-navbar > a { flex: 1; font-size: 1.1em; height: 72px; display: grid; place-items: center; }
   .jl-box { padding-inline: 24px; }
 }
+
+.jl-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.jl-direct a { color: #22374b; overflow-wrap: anywhere; text-decoration: underline; }
+.jl-direct a { display: inline-block; padding-block: .5rem; max-width: 100%; font-weight: 500; }
+.jl-footer-list li { max-width: 100%; overflow-wrap: anywhere; }
+.jl-motion {
+  position: absolute; z-index: 2; right: 1rem; bottom: 1rem;
+  min-height: 44px; border: 0; border-radius: 3px; padding: .6rem .9rem;
+  font: inherit; font-size: .875rem; color: white; background: #22374b; cursor: pointer;
+}
+.jl-motion[hidden] { display: none; }
+#partners { scroll-margin-top: 4.5rem; }
